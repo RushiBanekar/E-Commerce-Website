@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | SportsPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .cart-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(13,37,63,0.07);
+            padding: 2rem 2rem 2rem 2rem;
+        }
+        .cart-header {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: #f7f9fa;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+        }
+        .cart-item-img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #e5e5e5;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-empty {
+            text-align: center;
+            color: #888;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/" style="color:inherit;text-decoration:none">SportsPro</a></div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/cart">Cart</a></li>
+        </ul>
+    </nav>
+    <div class="cart-container">
+        <div class="cart-header">Your Cart</div>
+        {% if cart and cart|length > 0 %}
+        <div class="cart-items">
+            {% for item in cart %}
+                <div class="cart-item" style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;background: linear-gradient(135deg, #183153 60%, #1abc9c 100%);padding:1rem 1.5rem;border-radius:12px;box-shadow:0 2px 8px rgba(13,37,63,0.06);color:#fff;">
+                    <img src="{{ item.img }}" alt="{{ item.equipment }}" class="cart-item-img" style="width:80px;height:80px;object-fit:cover;border-radius:8px;">
+                    <div class="cart-item-info" style="flex:1;">
+                        <div style="font-size:1.1rem;font-weight:600;margin-bottom:0.3rem;">Sport: {{ item.sport|capitalize }}</div>
+                        <div style="font-size:1rem;">Equipment: {{ item.equipment|capitalize }}</div>
+                    </div>
+                    <form method="POST" action="/remove_from_cart" style="margin:0;">
+                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                        <button type="submit" style="background:#e74c3c;color:#fff;border:none;border-radius:6px;padding:0.4rem 0.8rem;cursor:pointer;font-weight:600;">Delete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="cart-empty">Your cart is empty.</div>
+        {% endif %}
+    </div>
+    <footer class="footer">
+        <p>&copy; 2025 SportsPro. All rights reserved.</p>
+    </footer>
+</body>
+</html>

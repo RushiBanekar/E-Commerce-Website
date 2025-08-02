@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ sport }} Equipment | SportsPro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/" style="color:inherit;text-decoration:none">SportsPro</a></div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+<li>
+    <a href="{{ url_for('cart') }}" style="display:inline-block;vertical-align:middle;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:middle;">
+            <circle cx="9" cy="21" r="1.5"/>
+            <circle cx="19" cy="21" r="1.5"/>
+            <path d="M5 6h2l.4 2M7 6h14l-1.35 6.45a2 2 0 0 1-1.97 1.55H8.53a2 2 0 0 1-1.97-1.55L5 2H2"/>
+        </svg>
+    </a>
+</li>
+        </ul>
+    </nav>
+    <header class="hero">
+        <h1>{{ sport }} Equipment</h1>
+        <p>Explore premium equipment for {{ sport.lower() }}.</p>
+    </header>
+    <section class="products-section">
+        <h2>Available Equipment</h2>
+        {% if sport.lower() == 'football' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='football') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/ball.jpg') }}" alt="Football" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Football</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='stockings') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/stockings.jpg') }}" alt="Stockings" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Stockings</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='studds') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/studds.avif') }}" alt="Studds" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Studds</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='shin_guard') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/shin_guards.jpg') }}" alt="Shin Guards" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shin Guards</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='jersey') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/jersey.jpg') }}" alt="Jersey" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Jersey</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='football', equipment_name='gloves') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='football/gloves.jpg') }}" alt="Gloves" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Gloves</h3>
+        </div>
+    </a>
+</div>
+
+
+{% elif sport.lower() == 'cricket' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='bat') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/bat.jpg') }}" alt="Bat" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Bat</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='ball') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/ball.jpg') }}" alt="Ball" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Ball</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='stumps') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/stumps.jpg') }}" alt="Stumps" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Stumps</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='helmet') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/helmet.webp') }}" alt="Helmet" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Helmet</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='jersey') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/jersey.jpg') }}" alt="Jersey" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Jersey</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='cricket', equipment_name='glovesandpads') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='cricket/glovesandpads.jpg') }}" alt="Gloves and Pads" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Gloves and Pads</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'tennis' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='tennis', equipment_name='racket') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='tennis/racket.jpg') }}" alt="Racket" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Racket</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='tennis', equipment_name='ball') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='tennis/ball.jpg') }}" alt="Ball" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Ball</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='tennis', equipment_name='shoes') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='tennis/shoes.jpg') }}" alt="Shoes" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shoes</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'basketball' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='basketball', equipment_name='ball') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='basketball/ball.jpg') }}" alt="Ball" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Ball</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='basketball', equipment_name='jersey') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='basketball/jersey.jpg') }}" alt="Jersey" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Jersey</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='basketball', equipment_name='shoes') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='basketball/shoes.jpg') }}" alt="Shoes" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shoes</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'badminton' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='badminton', equipment_name='racket') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='badminton/racket.jpg') }}" alt="Racket" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Racket</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='badminton', equipment_name='shoes') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='badminton/shoes.jpg') }}" alt="Shoes" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shoes</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='badminton', equipment_name='shuttlecock') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='badminton/shuttlecock.avif') }}" alt="Shuttlecock" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shuttlecock</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'gunshooting' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='gunshooting', equipment_name='airrifle') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='gunshooting/airrifle.jpg') }}" alt="Air Rifle" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Air Rifle</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='gunshooting', equipment_name='glasses') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='gunshooting/glasses.jpg') }}" alt="Glasses" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Glasses</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='gunshooting', equipment_name='jacket') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='gunshooting/jacket.jpg') }}" alt="Jacket" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Jacket</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'voleyball' or sport.lower() == 'volleyball' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='voleyball', equipment_name='ball') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='voleyball/ball.jpg') }}" alt="Ball" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Ball</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='voleyball', equipment_name='kneepads') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='voleyball/kneepads.jpg') }}" alt="Knee Pads" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Knee Pads</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='voleyball', equipment_name='shoes') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='voleyball/shoes.webp') }}" alt="Shoes" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shoes</h3>
+        </div>
+    </a>
+</div>
+{% elif sport.lower() == 'hockey' %}
+<style>
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    gap: 2rem;
+}
+</style>
+<div class="products-grid">
+    <a href="{{ url_for('equipment_section', sport_name='hockey', equipment_name='ball') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='hockey/ball.jpg') }}" alt="Ball" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Ball</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='hockey', equipment_name='hockeystick') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='hockey/hockeystick.jpg') }}" alt="Hockey Stick" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Hockey Stick</h3>
+        </div>
+    </a>
+    <a href="{{ url_for('equipment_section', sport_name='hockey', equipment_name='shoes') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='hockey/shoes.webp') }}" alt="Shoes" style="width:120px;height:120px;object-fit:cover;border-radius:50%;">
+            <h3>Shoes</h3>
+        </div>
+    </a>
+</div>
+{% else %}
+<div class="products-grid">
+    {% for item in equipment %}
+    <a href="/sport/{{ sport.lower() }}/{{ item.name|lower|replace(' ', '') }}" class="card-link">
+        <div class="product-card">
+            <img src="{{ item.img }}" alt="{{ item.name }}">
+            <h3>{{ item.name }}</h3>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+    </section>
+    <footer class="footer">
+        <p>&copy; 2025 SportsPro. All rights reserved.</p>
+    </footer>
+</body>
+</html>

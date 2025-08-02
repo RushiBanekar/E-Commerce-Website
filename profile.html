@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | SportsPro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .profile-container { max-width: 400px; margin: 4rem auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 12px rgba(13,37,63,0.07); }
+        .profile-container h2 { text-align: center; margin-bottom: 1.5rem; }
+        .profile-container .profile-info { margin-bottom: 1.5rem; }
+        .profile-container .profile-info strong { display: inline-block; width: 100px; }
+        .profile-container .logout-btn { width: 100%; background: #e74c3c; color: #fff; font-weight: 600; border: none; border-radius: 6px; padding: 0.7rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/" style="color:inherit;text-decoration:none">SportsPro</a></div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+    <div class="container" style="display:flex;justify-content:center;align-items:center;min-height:85vh;">
+        <div class="card" style="max-width:400px;width:100%;padding:2rem 2rem 1.5rem 2rem;background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(13,37,63,0.11);">
+            <h2 style="text-align:center;margin-bottom:1.5rem;">Profile</h2>
+            {% if user %}
+            <div class="profile-info" style="margin-bottom:1.5rem;">
+                <p><strong>Name:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+            </div>
+            <form method="POST" action="/logout">
+                <button type="submit" class="logout-btn" style="width:100%;background:#e74c3c;color:#fff;font-weight:600;border:none;border-radius:8px;padding:0.7rem;">Logout</button>
+            </form>
+            {% else %}
+            <p>You are not logged in. <a href="/login">Login here</a></p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

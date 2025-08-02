@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ equipment_name }} Options | SportsPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .equipment-columns {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2.5rem;
+    margin: 2rem auto 0 auto;
+    max-width: 980px;
+    width: 100%;
+}
+.equipment-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    flex: 1 1 0;
+    align-items: center;
+}
+@media (max-width: 900px) {
+    .equipment-columns {
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 600px;
+    }
+    .equipment-column {
+        flex-direction: row;
+        gap: 2rem;
+        justify-content: center;
+    }
+}
+@media (max-width: 600px) {
+    .equipment-columns {
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 350px;
+    }
+    .equipment-column {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+.equipment-card {
+    width: 100%;
+    max-width: 320px;
+    min-height: 170px;
+    aspect-ratio: 2.2 / 1;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(13,37,63,0.07);
+    padding: 1.2rem 1.2rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.equipment-card .img-circle {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+.equipment-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.equipment-card button {
+    margin-top: 0.7rem;
+    margin-bottom: 0;
+    align-self: center;
+    display: block;
+}
+.equipment-card .img-circle {
+    width: 130px;
+    height: 130px;
+}
+@media (max-width: 900px) {
+    .equipment-cards {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        max-width: 600px;
+    }
+}
+@media (max-width: 600px) {
+    .equipment-cards {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        max-width: 350px;
+    }
+    .equipment-card {
+        max-width: 90vw;
+    }
+    .equipment-card .img-circle {
+        width: 95px;
+        height: 95px;
+    }
+}
+
+        
+        .equipment-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(13,37,63,0.07);
+            padding: 1.5rem 1rem 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .equipment-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(26,188,156,0.12);
+        }
+        .equipment-card .img-circle {
+            width: 110px;
+            height: 110px;
+            background: #f4f6f8;
+            border: 2px dashed #1abc9c;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #bbb;
+        }
+        .equipment-card button {
+            background: #1abc9c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(26,188,156,0.08);
+            margin-top: 1rem;
+        }
+        .equipment-card button:hover {
+            background: #159c80;
+        }
+    </style>
+</head>
+<body data-sport="{{ sport_name|default('') }}">
+    <nav class="navbar">
+        <div class="logo"><a href="/" style="color:inherit;text-decoration:none">SportsPro</a></div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li>
+                <a href="{{ url_for('cart') }}" style="display:inline-block;vertical-align:middle;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:middle;">
+                        <circle cx="9" cy="21" r="1.5"/>
+                        <circle cx="19" cy="21" r="1.5"/>
+                        <path d="M5 6h2l.4 2M7 6h14l-1.35 6.45a2 2 0 0 1-1.97 1.55H8.53a2 2 0 0 1-1.97-1.55L5 2H2"/>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <header class="hero">
+        <h4 style="font-size:3rem;margin:1rem 0 0.5rem 0;font-weight:600;">
+    {% if equipment_name.lower() == 'football' %}
+        Football
+    {% elif equipment_name.lower() in ['shin guards', 'shinguards', 'shin_guard'] %}
+        Shin Guard
+    {% else %}
+        {{ equipment_name|capitalize }}
+    {% endif %}
+</h4>
+    </header>
+    <section class="products-section">
+        <div class="equipment-cards">
+    {% if equipment_name.lower() == 'football' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/ball/1.webp',
+            'football/ball/2.jpg',
+            'football/ball/3.avif',
+            'football/ball/4.avif',
+            'football/ball/5.avif',
+            'football/ball/6.webp'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Football {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif equipment_name.lower() == 'studds' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/studds/1.jpg',
+            'football/studds/2.jpg',
+            'football/studds/3.webp',
+            'football/studds/4.jpg',
+            'football/studds/5.jpg',
+            'football/studds/6.webp'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Studds {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif equipment_name.lower() == 'shin guard' or equipment_name.lower() == 'shin guards' or equipment_name.lower() == 'shinguards' or equipment_name.lower() == 'shin_guard' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/shin_guard/1.webp',
+            'football/shin_guard/2.jpg',
+            'football/shin_guard/3.jpg',
+            'football/shin_guard/4.jpg',
+            'football/shin_guard/5.jpg',
+            'football/shin_guard/6.jpg'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Shin Guard {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif equipment_name.lower() == 'gloves' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/gloves/1.jpg',
+            'football/gloves/2.jpg',
+            'football/gloves/3.jpg',
+            'football/gloves/4.jpg',
+            'football/gloves/5.jpg',
+            'football/gloves/6.jpg'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Gloves {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif equipment_name.lower() == 'stockings' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/stockings/1.jpg',
+            'football/stockings/2.jpg',
+            'football/stockings/3.jpg',
+            'football/stockings/4.jpg',
+            'football/stockings/5.jpg',
+            'football/stockings/6.webp'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Stockings {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif equipment_name.lower() == 'jersey' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'football/jersey/1.jpeg',
+            'football/jersey/2.jpg',
+            'football/jersey/3.png',
+            'football/jersey/4.jpg',
+            'football/jersey/5.png',
+            'football/jersey/6.png'
+        ] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Jersey {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and equipment_name.lower() == 'bat' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/bat/1.webp','cricket/bat/2.webp','cricket/bat/3.jpg','cricket/bat/4.png','cricket/bat/5.jpg','cricket/bat/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Bat {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and equipment_name.lower() == 'ball' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/ball/1.jpg','cricket/ball/2.jpg','cricket/ball/3.jpg','cricket/ball/4.jpg','cricket/ball/5.webp','cricket/ball/6.webp'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Ball {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and equipment_name.lower() == 'stumps' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/stumps/1.webp','cricket/stumps/2.jpg','cricket/stumps/3.webp','cricket/stumps/4.jpg','cricket/stumps/5.jpg','cricket/stumps/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Stumps {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and equipment_name.lower() == 'helmet' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/helmet/1.webp','cricket/helmet/2.webp','cricket/helmet/3.jpg','cricket/helmet/4.jpg','cricket/helmet/5.jpg','cricket/helmet/6.png'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Helmet {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and equipment_name.lower() == 'jersey' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/jersey/1.jpg','cricket/jersey/2.jpg','cricket/jersey/3.jpg','cricket/jersey/4.jpg','cricket/jersey/5.jpg','cricket/jersey/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Jersey {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'cricket' and (equipment_name.lower() == 'glovesandpads' or equipment_name.lower() == 'gloves and pads') %}
+    <div class="equipment-columns">
+        {% set images = [
+            'cricket/glovesandpads/1.jpg','cricket/glovesandpads/2.webp','cricket/glovesandpads/3.webp','cricket/glovesandpads/4.jpg','cricket/glovesandpads/5.jpg','cricket/glovesandpads/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="Gloves and Pads {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'tennis' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/3.jpg',
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/4.jpg',
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/5.jpg',
+            'tennis/' + equipment_name|lower|replace(' ', '') + '/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'basketball' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/3.jpg',
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/4.jpg',
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/5.jpg',
+            'basketball/' + equipment_name|lower|replace(' ', '') + '/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'hockey' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/3.jpg',
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/4.jpg',
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/5.jpg',
+            'hockey/' + equipment_name|lower|replace(' ', '') + '/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'badminton' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/3.jpg',
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/4.jpg',
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/5.jpg',
+            'badminton/' + equipment_name|lower|replace(' ', '') + '/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'volleyball' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/3.jpg',
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/4.jpg',
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/5.jpg',
+            'volleyball/' + equipment_name|lower|replace(' ', '') + '/6.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% for row in range(2) %}
+            {% set idx = col*2 + row %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+{% elif sport_name.lower() == 'gunshooting' %}
+    <div class="equipment-columns">
+        {% set images = [
+            'gunshooting/' + equipment_name|lower|replace(' ', '') + '/1.jpg',
+            'gunshooting/' + equipment_name|lower|replace(' ', '') + '/2.jpg',
+            'gunshooting/' + equipment_name|lower|replace(' ', '') + '/3.jpg'] %}
+        {% for col in range(3) %}
+        <div class="equipment-column">
+            {% set idx = col %}
+            <div class="equipment-card">
+                <div class="img-circle">
+                    <img src="{{ url_for('static', filename=images[idx]) }}" alt="{{ equipment_name }} {{ idx+1 }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+                </div>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="equipment-cards">
+        <div class="equipment-card">
+            <div class="img-circle">
+                <img src="{{ url_for('static', filename='default_equipment.jpg') }}" alt="{{ equipment_name }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+            </div>
+            <h3>{{ equipment_name }}</h3>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+{% endif %}
+</div>
+    </section>
+    <footer class="footer">
+        <p>&copy; 2025 SportsPro. All rights reserved.</p>
+    </footer>
+<script src="/static/cart.js"></script>
+<script>
+function toggleImage(card) {
+    var img = card.querySelector('img');
+    var text = card.querySelector('.show-img-text');
+    if (img.style.display === 'none') {
+        img.style.display = 'block';
+        text.style.display = 'none';
+    } else {
+        img.style.display = 'none';
+        text.style.display = 'inline';
+    }
+}
+</script>
+</body>
+</html>
